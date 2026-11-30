@@ -19,43 +19,82 @@ const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
 const TRASPARENZA_TERRENO = 0; 
 
+const PERCORSO_LUNGHE = "assets/images/piattaforme_lunghe.png";
+const L_LUNGHE = 224;
+const A_LUNGHE = 18;
+const PERCORSO_CORTE = "assets/images/piattaforme_corte.png";
+const L_CORTE = 112;
+const A_CORTE = 18;
+const PERCORSO_MURI = "assets/images/muri.png";
+const L_MURI = 12;
+const A_MURI = 120;
+
+const LUNGA_MARRONE = 0;
+const LUNGA_GRIGIA = 1;
+const CORTA_MARRONE = 0;
+const CORTA_GRIGIA = 1;
+const CORTA_TAVOLO = 2;
+const MURO_1 = 0;
+const MURO_2 = 1;
+
+const A_ASSE_TAVOLO = 10;
+
 const SCALE = [
-    { x: 3295, y_alto: Y_TERRENO - 1119, l: 80, a: 1119 },
-    { x: 3020, y_alto: Y_TERRENO - 1430,  l: 100, a: 280 },
+    { x: 2975, y_alto: Y_TERRENO - 1119, l: 80, a: 1119 },
+    { x: 2700, y_alto: Y_TERRENO - 1430,  l: 100, a: 280 },
 ];
 
 const COLORE_SCALA = "0xFFD700";
-const TRASPARENZA_SCALA = 0.4;
+const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
 const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png";
 const PERCORSO_CACAO = "assets/images/cacao.png";
 
-const PIATTAFORME = [
-    // piattaforme lunghe
-    { x: 1147, y: Y_TERRENO - 150, l: 290, a: 21, colore: MARRONE },
-    { x: 1960, y: Y_TERRENO - 150, l: 290, a: 21, colore: MARRONE },
-    { x: 2415, y: Y_TERRENO - 150, l: 270, a: 21, colore: MARRONE },
-    { x: 3580, y: Y_TERRENO - 210, l: 280, a: 21, colore: MARRONE },
-    { x: 4460, y: Y_TERRENO - 290, l: 230, a: 21, colore: GRIGIO },
-    { x: 6240, y: Y_TERRENO - 445, l: 355, a: 21, colore: MARRONE },
-    // piattaforme corte
-    { x: 1445, y: Y_TERRENO - 295, l: 170, a: 21, colore: MARRONE },
-    { x: 2800, y: Y_TERRENO - 295, l: 170, a: 21, colore: MARRONE },
-    { x: 4135, y: Y_TERRENO - 140, l: 150, a: 21, colore: GRIGIO },
-    { x: 4790, y: Y_TERRENO - 425, l: 155, a: 21, colore: GRIGIO },
-    { x: 5900, y: Y_TERRENO - 295, l: 185, a: 21, colore: MARRONE },
-    { x: 6195, y: Y_TERRENO - 150, l: 185, a: 21, colore: MARRONE },
-    { x: 6740, y: Y_TERRENO - 295, l: 185, a: 21, colore: MARRONE },
-    { x: 6970, y: Y_TERRENO - 150, l: 215, a: 21, colore: MARRONE },
-    { x: 6520, y: Y_TERRENO - 565, l: 185, a: 21, colore: MARRONE },
-    { x: 7710, y: Y_TERRENO - 150, l: 185, a: 21, colore: GRIGIO },
-    { x: 7785, y: Y_TERRENO - 395, l: 175, a: 21, colore: GRIGIO },
-    { x: 9000, y: Y_TERRENO - 275, l: 175, a: 21, colore: GRIGIO },
-    { x: 9385, y: Y_TERRENO - 570, l: 200, a: 21, colore: MARRONE },
-    { x: 9560, y: Y_TERRENO - 150, l: 175, a: 21, colore: MARRONE },
-    { x: 10125, y: Y_TERRENO - 295, l: 150, a: 21, colore: MARRONE },
+const PIATTAFORME_LUNGHE = [
+    { x: 1147, y: Y_TERRENO - 150, frame: 0 },
+    { x: 1960, y: Y_TERRENO - 150, frame: 0 },
+    { x: 2415, y: Y_TERRENO - 150, frame: 0 },
+    { x: 3580, y: Y_TERRENO - 210, frame: 0 },
+    { x: 4460, y: Y_TERRENO - 290, frame: 1 },
+    { x: 6240, y: Y_TERRENO - 445, frame: 0 },
+    { x: 2345, y: Y_TERRENO - 710, frame: 0 },
+    { x: 2845, y: Y_TERRENO - 995, frame: 0 },
+    { x: 2700, y: Y_TERRENO - 1125, frame: 0 },
+    { x: 2170, y: Y_TERRENO - 1130, frame: 0 },
+    { x: 1180, y: Y_TERRENO - 995, frame: 0 },
+];
+
+const PIATTAFORME_CORTE = [
+    { x: 1445, y: Y_TERRENO - 295, frame: 0 },
+    { x: 2800, y: Y_TERRENO - 295, frame: 0 },
+    { x: 4135, y: Y_TERRENO - 140, frame: 1 },
+    { x: 4790, y: Y_TERRENO - 425, frame: 1 },
+    { x: 5900, y: Y_TERRENO - 295, frame: 2 },
+    { x: 6195, y: Y_TERRENO - 150, frame: 2 },
+    { x: 6740, y: Y_TERRENO - 295, frame: 0 },
+    { x: 6970, y: Y_TERRENO - 150, frame: 0 },
+    { x: 6520, y: Y_TERRENO - 565, frame: 0 },
+    { x: 7710, y: Y_TERRENO - 150, frame: 0 },
+    { x: 7785, y: Y_TERRENO - 395, frame: 0 },
+    { x: 9000, y: Y_TERRENO - 275, frame: 0 },
+    { x: 9385, y: Y_TERRENO - 570, frame: 0 },
+    { x: 9560, y: Y_TERRENO - 150, frame: 0 },
+    { x: 10125, y: Y_TERRENO - 295, frame: 1 },
+    { x: 1820, y: Y_TERRENO - 565, frame: 0 },
+    { x: 1045, y: Y_TERRENO - 575, frame: 0 },
+    { x: 910, y: Y_TERRENO - 700, frame: 0 },
+    { x: 1640, y: Y_TERRENO - 700, frame: 0 },
+    { x: 2595, y: Y_TERRENO - 570, frame: 0 },
+    { x: 3010, y: Y_TERRENO - 710, frame: 0 },
+];
+
+const MURI = [
+    { x: 5000, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+];
+
+const PAVIMENTI = [
     // pavimenti
     { x: 980, y: Y_TERRENO - 385, l: 940, a: 18, colore: TERRA },
     { x: 2090, y: Y_TERRENO - 385, l: 710, a: 18, colore: TERRA },
@@ -65,19 +104,6 @@ const PIATTAFORME = [
     { x: 1460, y: Y_TERRENO - 776, l: 300, a: 18, colore: TERRA },
     { x: 1050, y: Y_TERRENO - 776, l: 280, a: 18, colore: TERRA },
     { x: 2760, y: Y_TERRENO - 1420, l: 430, a: 18, colore: TERRA },
-    // piattaforme corte 2
-    { x: 1820, y: Y_TERRENO - 565, l: 130, a: 21, colore: MARRONE },
-    { x: 1045, y: Y_TERRENO - 575, l: 150, a: 21, colore: MARRONE },
-    { x: 910, y: Y_TERRENO - 700, l: 150, a: 21, colore: MARRONE },
-    { x: 1640, y: Y_TERRENO - 700, l: 200, a: 21, colore: MARRONE },
-    { x: 2595, y: Y_TERRENO - 570, l: 140, a: 21, colore: MARRONE },
-    { x: 3010, y: Y_TERRENO - 710, l: 320, a: 21, colore: MARRONE },
-    // piattaforme lunghe 2
-    { x: 2345, y: Y_TERRENO - 710, l: 680, a: 21, colore: MARRONE },
-    { x: 2845, y: Y_TERRENO - 995, l: 200, a: 18, colore: MARRONE },
-    { x: 2700, y: Y_TERRENO - 1125, l: 225, a: 18, colore: MARRONE },
-    { x: 2170, y: Y_TERRENO - 1130, l: 275, a: 18, colore: MARRONE },
-    { x: 1180, y: Y_TERRENO - 995, l: 275, a: 18, colore: MARRONE },
 ];
 
 export const SCELTE = [
@@ -166,6 +192,9 @@ let colpita_fino;
 let rosa_ko;
 let ss_uomini;
 export let qualcosa_storto = false;
+let ss_lunghe;
+let ss_corte;
+let ss_muri;
 
 //preload livello
 
@@ -175,6 +204,9 @@ function preload(s) {
         PERCORSO_ROSA, L_FRAME_ROSA, A_FRAME_ROSA);
     ss_uomini = PP.assets.sprite.load_spritesheet(s,
         PERCORSO_UOMINI, L_FRAME_UOMO, A_FRAME_UOMO);
+    ss_lunghe = PP.assets.sprite.load_spritesheet(s, PERCORSO_LUNGHE, L_LUNGHE, A_LUNGHE);
+    ss_corte = PP.assets.sprite.load_spritesheet(s, PERCORSO_CORTE, L_CORTE, A_CORTE);
+    ss_muri = PP.assets.sprite.load_spritesheet(s, PERCORSO_MURI, L_MURI, A_MURI);
     carica_oggetti(s);
 }
 
@@ -207,6 +239,7 @@ function create(s) {
     crea_uomini(s);
     crea_camera(s);
     crea_piattaforme(s);
+    crea_pavimenti(s);
     crea_scale(s);
     crea_oggetti(s);
     crea_traguardo(s);
@@ -344,17 +377,44 @@ function crea_camera(s) {
     PP.camera.start_follow(s, rosa, -ANTICIPO_CAMERA, 0);
 }
 
-function crea_piattaforme(s) {
-    for (const p of PIATTAFORME) {
-        crea_piattaforma(s, p);
+function crea_pavimenti(s) {
+    for (const p of PAVIMENTI) {
+        crea_pavimento(s, p);
     }
 }
 
-function crea_piattaforma(s, p) {
+function crea_pavimento(s, p) {
     let piattaforma = PP.shapes.rectangle_add(s,
         p.x, p.y, p.l, p.a, p.colore, 1);
     PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
     PP.physics.add_collider(s, rosa, piattaforma);
+}
+
+function crea_piattaforme(s) {
+    for (const p of PIATTAFORME_LUNGHE) {
+        crea_piattaforma(s, ss_lunghe, "lunga", p);
+    }
+    for (const p of PIATTAFORME_CORTE) {
+        let piattaforma = crea_piattaforma(s, ss_corte, "corta", p);
+        if (p.frame == CORTA_TAVOLO) {
+            PP.physics.set_collision_rectangle(piattaforma, L_CORTE, A_ASSE_TAVOLO, 0, 0);
+        }
+    }
+    for (const p of MURI) {
+        crea_piattaforma(s, ss_muri, "muro", p);
+    }
+}
+
+function crea_piattaforma(s, foglio, nome_foglio, p) {
+    let piattaforma = PP.assets.sprite.add(s, foglio, p.x, p.y, 0.5, 0.5);
+
+    let nome = nome_foglio + "_" + p.frame;
+    PP.assets.sprite.animation_add_list(piattaforma, nome, [p.frame], 1, 0);
+    PP.assets.sprite.animation_play(piattaforma, nome);
+
+    PP.physics.add(s, piattaforma, PP.physics.type.STATIC);
+    PP.physics.add_collider(s, rosa, piattaforma);
+    return piattaforma;
 }
 
 function crea_scale(s) {
