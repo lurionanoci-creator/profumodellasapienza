@@ -103,8 +103,8 @@ const PAVIMENTI = [
 ];
 
 const PERCORSO_OGGETTI = "assets/images/oggetti_spritesheet.png";
-const L_FRAME_OGGETTO = 26;
-const A_FRAME_OGGETTO = 21;
+const L_FRAME_OGGETTO = 36;
+const A_FRAME_OGGETTO = 30;
 const FRAME_PER_OGGETTO = 2;
 const VELOCITA_ANIMAZIONE_OGGETTO = 4;
 
@@ -112,11 +112,11 @@ export const SCELTE = [
     { testo: "E pensare che molte persone lo consumano, rovinandosi i polmoni!",
         corretta: "a",
       a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 892, frame: 0 },
-      b: { nome: "Incenso", x: 875, y: Y_TERRENO - 892, frame:1 } },
+      b: { nome: "Incenso", x: 885, y: Y_TERRENO - 892, frame:1 } },
     { testo: "E’ un ingrediente che amo aggiungere nei dolci. ",
         corretta: "b",
         a: { nome: "Curcuma", x: 2050, y: Y_TERRENO - 65, frame: 2 },
-        b: { nome: "Cannella", x: 2075, y: Y_TERRENO - 65, frame: 3 } },
+        b: { nome: "Cannella", x: 2085, y: Y_TERRENO - 65, frame: 3 } },
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
         corretta: "a",
       a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, frame: 4 },
