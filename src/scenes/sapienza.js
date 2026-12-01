@@ -8,9 +8,6 @@ const GRIGIO = "0x808080";
 const A_TERRENO = 161;
 const Y_TERRENO = A_LIVELLO - A_TERRENO;
 const X_ROSA = 200;
-const L_OGGETTO = 80;
-const A_OGGETTO = 80;
-const COLORE_OGGETTO = "0x4A90E2";
 const A_TRAGUARDO = 400;
 const L_TRAGUARDO = 100;
 const X_TRAGUARDO = 10200;
@@ -49,8 +46,7 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png";
-const PERCORSO_CACAO = "assets/images/cacao.png";
+const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png"; 
 
 const PIATTAFORME_LUNGHE = [
     { x: 1147, y: Y_TERRENO - 150, frame: 0 },
@@ -106,31 +102,37 @@ const PAVIMENTI = [
     { x: 2760, y: Y_TERRENO - 1420, l: 430, a: 18, colore: TERRA },
 ];
 
+const PERCORSO_OGGETTI = "assets/images/oggetti_spritesheet.png";
+const L_FRAME_OGGETTO = 26;
+const A_FRAME_OGGETTO = 21;
+const FRAME_PER_OGGETTO = 2;
+const VELOCITA_ANIMAZIONE_OGGETTO = 4;
+
 export const SCELTE = [
     { testo: "E pensare che molte persone lo consumano, rovinandosi i polmoni!",
         corretta: "a",
-      a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 820, percorso: PERCORSO_CACAO },
-      b: { nome: "Incenso", x: 950, y: Y_TERRENO - 820, percorso: "" } },
+      a: { nome: "Tabacco", x: 850, y: Y_TERRENO - 892, frame: 0 },
+      b: { nome: "Incenso", x: 875, y: Y_TERRENO - 892, frame:1 } },
     { testo: "E’ un ingrediente che amo aggiungere nei dolci. ",
         corretta: "b",
-        a: { nome: "Curcuma", x: 2000, y: Y_TERRENO - 40, percorso: "" },
-        b: { nome: "Cannella", x: 2100, y: Y_TERRENO - 40, percorso: "" } },
+        a: { nome: "Curcuma", x: 2050, y: Y_TERRENO - 65, frame: 2 },
+        b: { nome: "Cannella", x: 2075, y: Y_TERRENO - 65, frame: 3 } },
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
         corretta: "a",
-      a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Mandorla", x: 4100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Vaniglia", x: 4000, y: Y_TERRENO - 40, frame: 4 },
+      b: { nome: "Mandorla", x: 4100, y: Y_TERRENO - 40, frame: 5 } },
     { testo: "Una volta raffinato diventa proprio dolce!",
         corretta: "b",
-      a: { nome: "Caffè", x: 5000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Cacao", x: 5100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Caffè", x: 5000, y: Y_TERRENO - 40, frame: 6 },
+      b: { nome: "Cacao", x: 5100, y: Y_TERRENO - 40, frame: 7 } },
     { testo: "Che sapore esotico!",
         corretta: "a",
-      a: { nome: "Datteri", x: 7500, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Miele", x: 7600, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Datteri", x: 7500, y: Y_TERRENO - 40, frame: 8 },
+      b: { nome: "Miele", x: 7600, y: Y_TERRENO - 40, frame: 9 } },
     { testo: "Il calore di questo aroma è indescrivibile.",
         corretta: "b",
-      a: { nome: "Patchouli", x: 9000, y: Y_TERRENO - 40, percorso: "" },
-      b: { nome: "Fava tonka", x: 9100, y: Y_TERRENO - 40, percorso: "" } },
+      a: { nome: "Patchouli", x: 9000, y: Y_TERRENO - 40, frame: 10 },
+      b: { nome: "Fava tonka", x: 9100, y: Y_TERRENO - 40, frame: 11 } },
 ];
 
 const X_UOMO_MIN = 950;
@@ -174,6 +176,12 @@ const A_HITBOX_ROSA = 120;
 const X_HITBOX_ROSA = (L_FRAME_ROSA - L_HITBOX_ROSA) / 2;
 const Y_HITBOX_ROSA = A_FRAME_ROSA - A_HITBOX_ROSA;
 
+const PERCORSO_CUORI = "assets/images/cuori.png";
+const L_FRAME_CUORI = 98;
+const A_FRAME_CUORI = 30;
+const X_CUORI = 30;
+const Y_CUORI = 30;
+
 let terreno;
 let rosa;
 let uomo;
@@ -195,6 +203,9 @@ export let qualcosa_storto = false;
 let ss_lunghe;
 let ss_corte;
 let ss_muri;
+let ss_cuori;
+let cuori;
+let ss_oggetti;
 
 //preload livello
 
@@ -207,22 +218,12 @@ function preload(s) {
     ss_lunghe = PP.assets.sprite.load_spritesheet(s, PERCORSO_LUNGHE, L_LUNGHE, A_LUNGHE);
     ss_corte = PP.assets.sprite.load_spritesheet(s, PERCORSO_CORTE, L_CORTE, A_CORTE);
     ss_muri = PP.assets.sprite.load_spritesheet(s, PERCORSO_MURI, L_MURI, A_MURI);
-    carica_oggetti(s);
+    ss_cuori = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_CUORI, L_FRAME_CUORI, A_FRAME_CUORI);
+    ss_oggetti = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
 }
 
-
-function carica_oggetti(s) {
-    for (const scelta of SCELTE) {
-        carica_oggetto(s, scelta.a);
-        carica_oggetto(s, scelta.b);
-    }
-}
-
-function carica_oggetto(s, dati) {
-    if (dati.percorso != "") {
-        dati.immagine = PP.assets.image.load(s, dati.percorso);
-    }
-}
 
 //creazione livello
 
@@ -243,6 +244,7 @@ function create(s) {
     crea_scale(s);
     crea_oggetti(s);
     crea_traguardo(s);
+    crea_cuori(s);
 }
 
 //miscellanea1
@@ -256,6 +258,20 @@ function azzera_scelte() {
 
 function crea_sfondo(s) {
     PP.assets.image.add(s, immagine_sfondo, 0, A_LIVELLO, 0, 1);
+}
+
+function crea_cuori(s) {
+    cuori = PP.assets.sprite.add(s, ss_cuori, X_CUORI, Y_CUORI, 0, 0);
+    for (let colpi = 0; colpi <= COLPI_MAX; colpi++) {
+        PP.assets.sprite.animation_add_list(cuori, "cuori_" + colpi, [colpi], 1, 0);
+    }
+    cuori.tile_geometry.scroll_factor_x = 0;
+    cuori.tile_geometry.scroll_factor_y = 0;
+    aggiorna_cuori();
+}
+
+function aggiorna_cuori() {
+    PP.assets.sprite.animation_play(cuori, "cuori_" + colpi_subiti);
 }
 
 function crea_terreno(s) {
@@ -297,6 +313,7 @@ function colpita(s, a, b) {
     }
 
     colpi_subiti = colpi_subiti + 1;
+    aggiorna_cuori();
     ferma_rosa();
     PP.physics.set_velocity_x(uomo, 0);
 
@@ -443,15 +460,15 @@ function crea_oggetti(s) {
 }
 
 function crea_oggetto(s, dati, numero) {
-    let oggetto;
-    if (dati.percorso == "") {
-        oggetto = PP.shapes.rectangle_add(s,
-            dati.x, dati.y,
-            L_OGGETTO, A_OGGETTO, COLORE_OGGETTO, 1);
-    } else {
-        oggetto = PP.assets.image.add(s, dati.immagine,
-            dati.x, dati.y, 0.5, 0.5);
-    }
+    let oggetto = PP.assets.sprite.add(s, ss_oggetti, dati.x, dati.y, 0.5, 0.5);
+
+    let primo_frame = dati.frame * FRAME_PER_OGGETTO;
+    let ultimo_frame = primo_frame + FRAME_PER_OGGETTO - 1;
+    let nome = "oggetto_" + dati.frame;
+    PP.assets.sprite.animation_add(oggetto, nome,
+        primo_frame, ultimo_frame, VELOCITA_ANIMAZIONE_OGGETTO, -1);
+    PP.assets.sprite.animation_play(oggetto, nome);
+
     oggetto.numero_scelta = numero;
     PP.physics.add(s, oggetto, PP.physics.type.STATIC);
     PP.physics.add_collider_f(s, rosa, oggetto, tocca_oggetto);
