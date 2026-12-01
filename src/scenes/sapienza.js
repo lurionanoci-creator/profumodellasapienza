@@ -1,5 +1,5 @@
-const L_LIVELLO = 10650;
-const A_LIVELLO = 2370;
+const L_LIVELLO = 9608;
+const A_LIVELLO = 2128;
 const TERRA = "0xB96E54";
 const VIOLA = "0x800080";
 const ROSSO = "0xE44A4A";
@@ -162,7 +162,7 @@ const UOMINI = [
     { x: 6000, y: Y_UOMO, raggio: 300, tipo: 2 },
 ];
 
-const VEL_SALTO = 1000;
+const VEL_SALTO = 850;
 const TASTO_SALTO = PP.key_codes.SPACE;
 const VEL_CORSA = 350;
 const TASTO_SX = PP.key_codes.LEFT;
