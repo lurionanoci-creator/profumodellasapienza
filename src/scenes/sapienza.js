@@ -10,7 +10,7 @@ const Y_TERRENO = A_LIVELLO - A_TERRENO;
 const X_ROSA = 200;
 const A_TRAGUARDO = 400;
 const L_TRAGUARDO = 100;
-const X_TRAGUARDO = 10200;
+const X_TRAGUARDO = 9400;
 const Y_TRAGUARDO = Y_TERRENO - A_TRAGUARDO / 2;
 const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
@@ -46,7 +46,7 @@ const TRASPARENZA_SCALA = 0;
 const VEL_SCALA = 300;
 const TASTO_SU = PP.key_codes.UP;
 const TASTO_GIU = PP.key_codes.DOWN;
-const PERCORSO_SFONDO = "assets/images/Mappa_LCG.png"; 
+const PERCORSO_SFONDO = "assets/images/Mappa_definitiva.png"; 
 
 const PIATTAFORME_LUNGHE = [
     { x: 1147, y: Y_TERRENO - 150, frame: 0 },
@@ -59,7 +59,7 @@ const PIATTAFORME_LUNGHE = [
     { x: 2845, y: Y_TERRENO - 995, frame: 0 },
     { x: 2700, y: Y_TERRENO - 1125, frame: 0 },
     { x: 2170, y: Y_TERRENO - 1130, frame: 0 },
-    { x: 1180, y: Y_TERRENO - 995, frame: 0 },
+    { x: 9080, y: Y_TERRENO - 995, frame: 0 },
 ];
 
 const PIATTAFORME_CORTE = [
@@ -74,10 +74,10 @@ const PIATTAFORME_CORTE = [
     { x: 6520, y: Y_TERRENO - 565, frame: 0 },
     { x: 7710, y: Y_TERRENO - 150, frame: 0 },
     { x: 7785, y: Y_TERRENO - 395, frame: 0 },
-    { x: 9000, y: Y_TERRENO - 275, frame: 0 },
+    { x: 8500, y: Y_TERRENO - 275, frame: 0 },
     { x: 9385, y: Y_TERRENO - 570, frame: 0 },
     { x: 9560, y: Y_TERRENO - 150, frame: 0 },
-    { x: 10125, y: Y_TERRENO - 295, frame: 1 },
+    { x: 9125, y: Y_TERRENO - 295, frame: 1 },
     { x: 1820, y: Y_TERRENO - 565, frame: 0 },
     { x: 1045, y: Y_TERRENO - 575, frame: 0 },
     { x: 910, y: Y_TERRENO - 700, frame: 0 },
