@@ -1,3 +1,4 @@
+import { LARGHEZZA, ALTEZZA } from "../costanti.js";
 const L_LIVELLO = 9608;
 const A_LIVELLO = 2128;
 const TERRA = "0xB96E54";
@@ -15,6 +16,22 @@ const Y_TRAGUARDO = Y_TERRENO - A_TRAGUARDO / 2;
 const COLORE_TRAGUARDO = "0x00C853";
 const TRASPARENZA_TRAGUARDO = 0.4;
 const TRASPARENZA_TERRENO = 0; 
+
+const TESTO_BOTTONE_FINALE = "Scopri il risultato";
+const X_BOTTONE_FINALE = LARGHEZZA / 2;
+const Y_BOTTONE_FINALE = ALTEZZA - 100;
+const L_BOTTONE_FINALE = 440;
+const A_BOTTONE_FINALE = 100;
+const COLORE_BOTTONE_FINALE = "0x00C853";
+const COLORE_TESTO_BOTTONE_FINALE = "0xFFFFFF";
+const DIMENSIONE_TESTO_BOTTONE_FINALE = 36;
+const TOLLERANZA_TRAGUARDO = 100;
+const DURATA_ANIMAZIONE_FINALE = 2000;
+const PERCORSO_ANIMAZIONE_FINALE = "assets/images/animazione_sprite_finale.png";
+const L_FRAME_ANIMAZIONE_FINALE = 118;
+const A_FRAME_ANIMAZIONE_FINALE = 130;
+const N_FRAME_ANIMAZIONE_FINALE = 2;
+const FPS_ANIMAZIONE_FINALE = 4;
 
 const PERCORSO_LUNGHE = "assets/images/piattaforme_lunghe.png";
 const L_LUNGHE = 224;
@@ -206,6 +223,11 @@ let ss_muri;
 let ss_cuori;
 let cuori;
 let ss_oggetti;
+let bottone_finale;
+let testo_bottone_finale;
+let ss_animazione_finale;
+let traguardo_toccato_fino;
+let finale_in_corso;
 
 //preload livello
 
@@ -220,6 +242,8 @@ function preload(s) {
     ss_muri = PP.assets.sprite.load_spritesheet(s, PERCORSO_MURI, L_MURI, A_MURI);
     ss_cuori = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_CUORI, L_FRAME_CUORI, A_FRAME_CUORI);
+    ss_animazione_finale = PP.assets.sprite.load_spritesheet(s,
+    PERCORSO_ANIMAZIONE_FINALE, L_FRAME_ANIMAZIONE_FINALE, A_FRAME_ANIMAZIONE_FINALE);
     ss_oggetti = PP.assets.sprite.load_spritesheet(s,
     PERCORSO_OGGETTI, L_FRAME_OGGETTO, A_FRAME_OGGETTO);
 }
@@ -233,6 +257,8 @@ function create(s) {
     invulnerabile_fino = 0;
     colpita_fino = 0;
     rosa_ko = false;
+    traguardo_toccato_fino = 0;
+    finale_in_corso = false;
     azzera_scelte();
     crea_sfondo(s);
     crea_terreno(s);
@@ -245,6 +271,7 @@ function create(s) {
     crea_oggetti(s);
     crea_traguardo(s);
     crea_cuori(s);
+    crea_bottone_finale(s);
 }
 
 //miscellanea1
@@ -254,6 +281,62 @@ function azzera_scelte() {
     for (const scelta of SCELTE) {
         scelte_fatte.push("");
     }
+}
+
+function crea_bottone_finale(s) {
+    bottone_finale = PP.shapes.rectangle_add(s,
+        X_BOTTONE_FINALE, Y_BOTTONE_FINALE,
+        L_BOTTONE_FINALE, A_BOTTONE_FINALE, COLORE_BOTTONE_FINALE, 1);
+    bottone_finale.tile_geometry.scroll_factor_x = 0;
+    bottone_finale.tile_geometry.scroll_factor_y = 0;
+    PP.interactive.mouse.add(bottone_finale, "pointerdown", premi_bottone_finale);
+
+    testo_bottone_finale = PP.shapes.text_styled_add(s,
+        X_BOTTONE_FINALE, Y_BOTTONE_FINALE, TESTO_BOTTONE_FINALE,
+        DIMENSIONE_TESTO_BOTTONE_FINALE, "Arial", "bold",
+        COLORE_TESTO_BOTTONE_FINALE, null, 0.5, 0.5);
+    testo_bottone_finale.tile_geometry.scroll_factor_x = 0;
+    testo_bottone_finale.tile_geometry.scroll_factor_y = 0;
+
+    bottone_finale.visibility.hidden = true;
+    testo_bottone_finale.visibility.hidden = true;
+}
+
+function aggiorna_bottone_finale(s) {
+    let sul_traguardo = PP.timers.get_time(s) < traguardo_toccato_fino;
+    let visibile = sul_traguardo && finale_in_corso == false;
+    bottone_finale.visibility.hidden = (visibile == false);
+    testo_bottone_finale.visibility.hidden = (visibile == false);
+}
+
+function premi_bottone_finale(s) {
+    if (finale_in_corso) {
+        return;
+    }
+    finale_in_corso = true;
+    partita_vinta = scelte_tutte_corrette();
+    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
+    ferma_rosa();
+    PP.physics.set_velocity_y(rosa, 0);
+    PP.physics.set_allow_gravity(rosa, false);
+    avvia_animazione_finale(s);
+    rosa.visibility.hidden = true;
+    PP.timers.add_timer(s, DURATA_ANIMAZIONE_FINALE, vai_al_risultato, false);
+}
+
+function avvia_animazione_finale(s) {
+    let x = rosa.geometry.x;
+    let y_piedi = rosa.geometry.y + A_FRAME_ROSA / 2;
+    let animazione_finale = PP.assets.sprite.add(s, ss_animazione_finale,
+        x, y_piedi, 0.5, 1);
+    animazione_finale.geometry.flip_x = rosa.geometry.flip_x;
+    PP.assets.sprite.animation_add(animazione_finale, "animazione_finale",
+        0, N_FRAME_ANIMAZIONE_FINALE - 1, FPS_ANIMAZIONE_FINALE, -1);
+    PP.assets.sprite.animation_play(animazione_finale, "animazione_finale");
+}
+
+function vai_al_risultato(s) {
+    PP.scenes.start("fine");
 }
 
 function crea_sfondo(s) {
@@ -303,9 +386,9 @@ function crea_rosa(s) {
 
 function colpita(s, a, b) {
     let adesso = PP.timers.get_time(s);
-    if (rosa_ko || adesso < invulnerabile_fino) {
-        return;
-    }
+    if (rosa_ko || finale_in_corso || adesso < invulnerabile_fino) {
+    return;
+}
 
     let uomo = b;
     if (uomo.x_min == undefined) {
@@ -501,9 +584,7 @@ function tocca_traguardo(s, a, b) {
     if (rosa_ko) {
         return;
     }
-    partita_vinta = scelte_tutte_corrette();
-    qualcosa_storto = (partita_vinta == false) && tutte_le_scelte_fatte();
-    PP.scenes.start("fine");
+    traguardo_toccato_fino = PP.timers.get_time(s) + TOLLERANZA_TRAGUARDO;
 }
 
 //miscellanea2
@@ -546,7 +627,8 @@ function fine_partita(s, a, b) {
 
 function update(s) {
     pattuglia_uomini(s);
-    if (rosa_ko) {
+    aggiorna_bottone_finale(s);
+    if (rosa_ko || finale_in_corso) {
         return;
     }
     if (PP.timers.get_time(s) >= colpita_fino) {
@@ -671,6 +753,7 @@ function aggiorna_invulnerabilita(s) {
         rosa.visibility.hidden = false;
     }
 }
+
 
 //destroy livello
 
