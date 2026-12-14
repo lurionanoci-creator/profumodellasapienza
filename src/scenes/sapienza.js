@@ -206,11 +206,11 @@ const A_HITBOX_ROSA = 120;
 const X_HITBOX_ROSA = (L_FRAME_ROSA - L_HITBOX_ROSA) / 2;
 const Y_HITBOX_ROSA = A_FRAME_ROSA - A_HITBOX_ROSA;
 
-const PERCORSO_CUORI = "assets/images/cuori.png";
-const L_FRAME_CUORI = 98;
-const A_FRAME_CUORI = 30;
-const X_CUORI = 30;
-const Y_CUORI = 30;
+const PERCORSO_CUORI = "assets/images/morale_sprite.png";
+const L_FRAME_CUORI = 294;
+const A_FRAME_CUORI = 84;
+const X_CUORI = 15;
+const Y_CUORI = 15;
 
 const PERCORSO_DIALOGHI = "assets/images/dialoghi.png";
 const L_FRAME_DIALOGO = 479;
