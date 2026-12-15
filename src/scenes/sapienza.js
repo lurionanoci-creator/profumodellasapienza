@@ -1,6 +1,7 @@
 import { LARGHEZZA, ALTEZZA } from "../costanti.js";
 const L_LIVELLO = 9608;
 const A_LIVELLO = 2128;
+const PERCORSO_CORNICE = "assets/images/cornice.png";
 const TERRA = "0xB96E54";
 const VIOLA = "0x800080";
 const ROSSO = "0xE44A4A";
@@ -67,53 +68,42 @@ const PERCORSO_SFONDO = "assets/images/Mappa_definitiva.png";
 const TRASPARENZA_PAVIMENTI = 0;
 
 const PIATTAFORME_LUNGHE = [
-    { x: 2790, y: Y_TERRENO - 1003, frame: 0 },
-    { x: 1945, y: Y_TERRENO - 1001, frame: 0 },
+    { x: 1140, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 1502, y: Y_TERRENO - 240,  frame: 0 },
+    { x: 1814, y: Y_TERRENO - 946,  frame: 0 },
+    { x: 1854, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 2301, y: Y_TERRENO - 141,  frame: 0 },
+    { x: 2786, y: Y_TERRENO - 1023, frame: 0 },
 ];
 
 const PIATTAFORME_CORTE = [
-    // casa
-    { x: 1390, y: Y_TERRENO - 135, frame: 0 },
-    { x: 1593, y: Y_TERRENO - 275, frame: 0 },
-    { x: 2370, y: Y_TERRENO - 135, frame: 0 },
-    { x: 2513, y: Y_TERRENO - 275, frame: 0 },
-    { x: 2680, y: Y_TERRENO - 540, frame: 0 },
-    { x: 2511, y: Y_TERRENO - 665, frame: 0 },
-    { x: 2511, y: Y_TERRENO - 921, frame: 0 },
-    { x: 560,  y: Y_TERRENO - 919, frame: 0 },
-    { x: 720,  y: Y_TERRENO - 1001, frame: 0 },
-    { x: 1760, y: Y_TERRENO - 919, frame: 0 },
-    // giardino
-    { x: 3720, y: Y_TERRENO - 140, frame: 0 },
-    { x: 3930, y: Y_TERRENO - 285, frame: 0 },
-    { x: 4135, y: Y_TERRENO - 140, frame: 1 },
-    // serra
-    { x: 4470, y: Y_TERRENO - 135, frame: 1 },
-    { x: 4600, y: Y_TERRENO - 275, frame: 1 },
-    { x: 4730, y: Y_TERRENO - 415, frame: 1 },
-    { x: 5545, y: Y_TERRENO - 136, frame: 2 },
-    { x: 5420, y: Y_TERRENO - 280, frame: 1 },
-    { x: 5560, y: Y_TERRENO - 415, frame: 1 },
-    { x: 6270, y: Y_TERRENO - 415, frame: 1 },
-    { x: 6400, y: Y_TERRENO - 275, frame: 1 },
-    { x: 6530, y: Y_TERRENO - 135, frame: 1 },
-    { x: 6290, y: Y_TERRENO - 138, frame: 2 },
-    // all'aperto
-    { x: 6740, y: Y_TERRENO - 295, frame: 0 },
-    { x: 6970, y: Y_TERRENO - 140, frame: 0 },
-    { x: 7710, y: Y_TERRENO - 140, frame: 0 },
-    { x: 7785, y: Y_TERRENO - 395, frame: 0 },
-    { x: 7950, y: Y_TERRENO - 280, frame: 0 },
-    { x: 8220, y: Y_TERRENO - 135, frame: 0 },
-    { x: 8500, y: Y_TERRENO - 275, frame: 0 },
-    // edificio di destra
-    { x: 8890, y: Y_TERRENO - 135, frame: 0 },
-    { x: 9017, y: Y_TERRENO - 275, frame: 0 },
-    { x: 9540, y: Y_TERRENO - 140, frame: 0 },
+    // marroni
+    { x: 1568, y: Y_TERRENO - 852, frame: 0 },
+    { x: 1596, y: Y_TERRENO - 482, frame: 0 },
+    { x: 2575, y: Y_TERRENO - 241, frame: 0 },
+    { x: 2512, y: Y_TERRENO - 918,  frame: 0 },
+    // grigie
+    { x: 3713, y: Y_TERRENO - 141, frame: 1 },
+    { x: 3987, y: Y_TERRENO - 251, frame: 1 },
+    { x: 4294, y: Y_TERRENO - 181, frame: 1 },
+    { x: 6673, y: Y_TERRENO - 137, frame: 1 },
+    { x: 6842, y: Y_TERRENO - 220, frame: 1 },
+    { x: 7474, y: Y_TERRENO - 137, frame: 1 },
+    { x: 7659, y: Y_TERRENO - 220, frame: 1 },
+    // tavolini
+    { x: 4896, y: Y_TERRENO - 127, frame: 2 },
+    { x: 5097, y: Y_TERRENO - 170, frame: 2 },
+    { x: 5297, y: Y_TERRENO - 220, frame: 2 },
+    { x: 5896, y: Y_TERRENO - 127, frame: 2 },
+    { x: 8494, y: Y_TERRENO - 188, frame: 2 },
+    { x: 8598, y: Y_TERRENO - 304, frame: 2 },
+    { x: 8702, y: Y_TERRENO - 129, frame: 2 },
 ];
 
 const MURI = [
-    { x: 5000, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 886,  y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 2569, y: Y_TERRENO - A_MURI / 2, frame: 0 },
+    { x: 5997, y: Y_TERRENO - A_MURI / 2, frame: 0 },
 ];
 
 const PAVIMENTI = [
@@ -202,7 +192,7 @@ const PERCORSO_ROSA = "assets/images/rosa_spritesheet1.png";
 const L_FRAME_ROSA = 128;
 const A_FRAME_ROSA = 144;
 const L_HITBOX_ROSA = 90;
-const A_HITBOX_ROSA = 120;
+const A_HITBOX_ROSA = 125;
 const X_HITBOX_ROSA = (L_FRAME_ROSA - L_HITBOX_ROSA) / 2;
 const Y_HITBOX_ROSA = A_FRAME_ROSA - A_HITBOX_ROSA;
 
@@ -252,11 +242,13 @@ let ss_animazione_finale;
 let traguardo_toccato_fino;
 let finale_in_corso;
 let ss_dialoghi;
+let immagine_cornice;
 
 //preload livello
 
 function preload(s) {
     immagine_sfondo = PP.assets.image.load(s, PERCORSO_SFONDO);
+    immagine_cornice = PP.assets.image.load(s, PERCORSO_CORNICE);
     ss_rosa = PP.assets.sprite.load_spritesheet(s,
         PERCORSO_ROSA, L_FRAME_ROSA, A_FRAME_ROSA);
     ss_uomini = PP.assets.sprite.load_spritesheet(s,
@@ -287,6 +279,7 @@ function create(s) {
     finale_in_corso = false;
     azzera_scelte();
     crea_sfondo(s);
+    crea_cornice(s);
     crea_terreno(s);
     crea_rosa(s);
     crea_uomini(s);
@@ -327,6 +320,12 @@ function crea_bottone_finale(s) {
 
     bottone_finale.visibility.hidden = true;
     testo_bottone_finale.visibility.hidden = true;
+}
+
+function crea_cornice(s) {
+    let cornice = PP.assets.image.add(s, immagine_cornice, 0, 0, 0, 0);
+    cornice.tile_geometry.scroll_factor_x = 0;
+    cornice.tile_geometry.scroll_factor_y = 0;
 }
 
 function aggiorna_bottone_finale(s) {

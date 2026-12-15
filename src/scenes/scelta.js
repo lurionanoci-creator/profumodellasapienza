@@ -17,10 +17,18 @@ const PERCORSO_COPPIE = "assets/images/coppie_scelte.png";
 const L_FRAME_COPPIE = 351;
 const A_FRAME_COPPIE = 176;
 const MARGINE_COPPIE_BOX = 10;
+const DURATA_SCELTA = 10000;
+const DIMENSIONE_TESTO_TIMER = 40;
+const COLORE_TESTO_TIMER = "0xFFFFFF";
+const COLORE_SFONDO_TIMER = "0x000000";
+const MARGINE_TIMER = 10;
 
 let immagine_box;
 let immagine_icona;
 let ss_coppie;
+let testo_timer;
+let tempo_rimasto;
+let scelta_conclusa;
 
 function preload_scelta(s) {
     immagine_box = PP.assets.image.load(s, PERCORSO_BOX);
@@ -39,6 +47,15 @@ function create_scelta(s) {
     let y_box_basso = ALTEZZA - MARGINE_BASSO_BOX;
     let y_centro_box = y_box_basso - A_BOX / 2;
 
+    let box = PP.assets.image.add(s, immagine_box, x_box, y_box_basso, 0, 1);
+    crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
+    testo_timer = PP.shapes.text_styled_add(s,
+        x_box + box.geometry.display_width, y_box_basso - A_BOX - MARGINE_TIMER,
+        " 10 ", DIMENSIONE_TESTO_TIMER, "Arial", "bold",
+        COLORE_TESTO_TIMER, COLORE_SFONDO_TIMER, 1, 1);
+    tempo_rimasto = DURATA_SCELTA;
+    scelta_conclusa = false;
+
     PP.assets.image.add(s, immagine_box, x_box, y_box_basso, 0, 1);
     crea_coppia(s, x_box, y_box_basso - A_BOX - MARGINE_COPPIE_BOX);
     PP.shapes.text_styled_add(s,
@@ -54,13 +71,38 @@ function crea_coppia(s, x, y_basso) {
 }
 
 function update_scelta(s) {
-    if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_A)) {
-        scelte_fatte[scelta_corrente] = "a";
-        PP.scenes.stop_overlay();
-    } else if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_B)) {
-        scelte_fatte[scelta_corrente] = "b";
-        PP.scenes.stop_overlay();
+    if (scelta_conclusa) {
+        return;
     }
+    if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_A)) {
+        chiudi_scelta("a");
+    } else if (PP.interactive.kb.is_key_just_down(s, TASTO_SCELTA_B)) {
+        chiudi_scelta("b");
+    } else {
+        aggiorna_timer(s);
+    }
+}
+
+function aggiorna_timer(s) {
+    tempo_rimasto = tempo_rimasto - 1000 / PP.game.get_physics_fps(s);
+    let secondi = Math.max(0, Math.ceil(tempo_rimasto / 1000));
+    PP.shapes.text_change(testo_timer, " " + secondi + " ");
+    if (tempo_rimasto <= 0) {
+        chiudi_scelta(lettera_sbagliata());
+    }
+}
+
+function lettera_sbagliata() {
+    if (SCELTE[scelta_corrente].corretta == "a") {
+        return "b";
+    }
+    return "a";
+}
+
+function chiudi_scelta(lettera) {
+    scelta_conclusa = true;
+    scelte_fatte[scelta_corrente] = lettera;
+    PP.scenes.stop_overlay();
 }
 
 

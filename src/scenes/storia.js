@@ -1,8 +1,8 @@
 import { LARGHEZZA, ALTEZZA } from "../costanti.js";
 
 const PERCORSI_TAVOLE = [
-    "assets/images/tavola_1.png",
-    "assets/images/tavola_2.png",
+    "assets/images/tavola_1_a1.png",
+    "assets/images/tavola_2_b1.png",
     "assets/images/tavola_3.png",
 ];
 const TASTO_AVANTI = PP.key_codes.RIGHT;
