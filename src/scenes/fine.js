@@ -1,4 +1,4 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 import { partita_vinta, qualcosa_storto } from "./sapienza.js";
 const NERO = "0x000000";
 const TASTO_RIGIOCA = PP.key_codes.SPACE;
@@ -17,11 +17,11 @@ function create_fine(s) {
     }
     PP.shapes.text_styled_add(s,
         LARGHEZZA / 2, ALTEZZA / 3, titolo,
-        64, "Arial", "bold", NERO, null, 0.5, 0.5);
+        64, FONT, "normal", NERO, null, 0.5, 0.5);
 
     PP.shapes.text_styled_add(s,
         LARGHEZZA / 2, ALTEZZA / 2, "RIGIOCA (SPAZIO)",
-        40, "Arial", "bold", NERO, null, 0.5, 0.5);
+        40, FONT, "normal", NERO, null, 0.5, 0.5);
 }
 
 function update_fine(s) {

@@ -1,4 +1,4 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 const L_LIVELLO = 9608;
 const A_LIVELLO = 2128;
 const PERCORSO_CORNICE = "assets/images/cornice.png";
@@ -138,21 +138,21 @@ export const SCELTE = [
       a: { nome: "Curcuma", x: 2100, y: Y_TERRENO - 408, frame: 2 },
       b: { nome: "Cannella", x: 2140, y: Y_TERRENO - 408, frame: 3 } },
     { testo: "Il laboratorio dovrà aver pagato tanto per avere scorte di questa...",
-        corretta: "a",
-      a: { nome: "Vaniglia", x: 3910, y: Y_TERRENO - 309, frame: 4 },
-      b: { nome: "Mandorla", x: 3950, y: Y_TERRENO - 309, frame: 5 } },
+        corretta: "b",
+      b: { nome: "Vaniglia", x: 3910, y: Y_TERRENO - 309, frame: 4 },
+      a: { nome: "Mandorla", x: 3950, y: Y_TERRENO - 309, frame: 5 } },
     { testo: "Una volta raffinato diventa proprio dolce!",
-        corretta: "b",
-      a: { nome: "Caffè", x: 5300, y: Y_TERRENO - 539, frame: 6 },
-      b: { nome: "Cacao", x: 5340, y: Y_TERRENO - 539, frame: 7 } },
-    { testo: "Che sapore esotico!",
         corretta: "a",
-      a: { nome: "Datteri", x: 7765, y: Y_TERRENO - 419, frame: 8 },
-      b: { nome: "Miele", x: 7805, y: Y_TERRENO - 419, frame: 9 } },
-    { testo: "Il calore di questo aroma è indescrivibile.",
+      b: { nome: "Caffè", x: 5300, y: Y_TERRENO - 539, frame: 6 },
+      a: { nome: "Cacao", x: 5340, y: Y_TERRENO - 539, frame: 7 } },
+    { testo: "Che sapore esotico!",
         corretta: "b",
-      a: { nome: "Patchouli", x: 8780, y: Y_TERRENO - 408, frame: 10 },
-      b: { nome: "Fava tonka", x: 8820, y: Y_TERRENO - 408, frame: 11 } },
+      b: { nome: "Datteri", x: 7765, y: Y_TERRENO - 419, frame: 8 },
+      a: { nome: "Miele", x: 7805, y: Y_TERRENO - 419, frame: 9 } },
+    { testo: "Il calore di questo aroma è indescrivibile.",
+        corretta: "a",
+      b: { nome: "Patchouli", x: 8780, y: Y_TERRENO - 408, frame: 10 },
+      a: { nome: "Fava tonka", x: 8820, y: Y_TERRENO - 408, frame: 11 } },
 ];
 
 const X_UOMO_MIN = 950;
@@ -841,3 +841,4 @@ function aggiorna_invulnerabilita(s) {
 function destroy(s) {}
 
 PP.scenes.add("sapienza", preload, create, update, destroy);
+

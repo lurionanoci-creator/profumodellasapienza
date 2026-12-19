@@ -1,4 +1,4 @@
-import { LARGHEZZA, ALTEZZA } from "../costanti.js";
+import { LARGHEZZA, ALTEZZA, FONT } from "../costanti.js";
 
 const PERCORSI_TAVOLE = [
     "assets/images/tavola_1_a1.png",
@@ -15,7 +15,6 @@ const DIMENSIONE_TESTO_COMANDI = 24;
 let immagini_tavole;
 let tavole;
 let tavola_corrente;
-let testo_comandi;
 
 function preload_storia(s) {
     immagini_tavole = [];
@@ -32,8 +31,7 @@ function create_storia(s) {
     }
     testo_comandi = PP.shapes.text_styled_add(s,
         LARGHEZZA / 2, ALTEZZA - 20, "",
-        DIMENSIONE_TESTO_COMANDI, "Arial", "bold",
-        COLORE_TESTO_COMANDI, COLORE_SFONDO_COMANDI, 0.5, 1);
+        DIMENSIONE_TESTO_COMANDI, FONT, "normal",COLORE_TESTO_COMANDI, COLORE_SFONDO_COMANDI, 0.5, 1);
     mostra_tavola();
 }
 
